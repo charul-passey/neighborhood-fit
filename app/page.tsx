@@ -134,7 +134,7 @@ function ScoreCircle({ score }: { score: number }) {
 
 function MiniScoreBar({ score }: { score: number }) {
   return (
-    <div className="w-full bg-slate-100 rounded-full h-2">
+    <div className="w-full bg-gray-100 rounded-full h-2">
       <div
         className={`h-2 rounded-full transition-all ${score >= 75 ? "bg-green-500" : score >= 50 ? "bg-yellow-500" : "bg-red-400"}`}
         style={{ width: `${score}%` }}
@@ -208,219 +208,202 @@ export default function Home() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-8">
-      <div className="text-center space-y-2">
-        <h1 className="text-3xl font-bold text-slate-900">
-          Find Your Neighborhood Fit
-        </h1>
-        <p className="text-slate-500 max-w-xl mx-auto">
-          Enter an address, tell us what matters to you, and we'll score how
-          well that neighborhood matches your lifestyle using real map data and
-          AI.
-        </p>
-      </div>
+    <div className="min-h-screen bg-gray-50">
+      <nav className="bg-white border-b border-gray-200">
+        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-2">
+          <span className="text-lg font-semibold text-gray-900">Neighborhood Fit</span>
+        </div>
+      </nav>
 
-      <Card className="shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-lg">Your Details</CardTitle>
-          <CardDescription>
-            Enter an address and choose the lifestyle features you care about
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <label
-                htmlFor="address"
-                className="text-sm font-medium text-slate-700"
-              >
-                Address
-              </label>
-              <input
-                id="address"
-                type="text"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                placeholder="123 Main St, San Francisco, CA"
-                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                disabled={loading}
-              />
-            </div>
+      <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div className="text-center space-y-2">
+          <h1 className="text-3xl font-bold text-gray-900">
+            Find Your Neighborhood Fit
+          </h1>
+          <p className="text-gray-500 max-w-xl mx-auto">
+            Enter an address, tell us what matters to you, and we&apos;ll score how
+            well that neighborhood matches your lifestyle using real map data and
+            AI.
+          </p>
+        </div>
 
-            <div className="space-y-3">
-              <p className="text-sm font-medium text-slate-700">
-                Lifestyle Preferences
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {PREFERENCES.map(({ id, label, emoji }) => (
-                  <label
-                    key={id}
-                    className={`flex items-center gap-2.5 rounded-lg border p-3 cursor-pointer transition-all ${
-                      selectedPreferences.includes(id)
-                        ? "border-blue-400 bg-blue-50"
-                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
-                    } ${loading ? "opacity-60 pointer-events-none" : ""}`}
-                  >
-                    <Checkbox
-                      checked={selectedPreferences.includes(id)}
-                      onCheckedChange={() => togglePreference(id)}
-                      disabled={loading}
-                      className="shrink-0"
-                    />
-                    <span className="text-sm text-slate-700 select-none">
-                      {emoji} {label}
-                    </span>
-                  </label>
-                ))}
+        <Card className="shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-lg">Your Details</CardTitle>
+            <CardDescription>
+              Enter an address and choose the lifestyle features you care about
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="space-y-2">
+                <label
+                  htmlFor="address"
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Address
+                </label>
+                <input
+                  id="address"
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="123 Main St, San Francisco, CA"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                  disabled={loading}
+                />
               </div>
-            </div>
 
-            {error && (
-              <div className="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-                {error}
-              </div>
-            )}
-
-            <Button
-              type="submit"
-              disabled={loading}
-              className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white"
-            >
-              {loading ? (
-                <span className="flex items-center gap-2">
-                  <svg
-                    className="animate-spin h-4 w-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8v8H4z"
-                    />
-                  </svg>
-                  Analyzing neighborhood...
-                </span>
-              ) : (
-                "Find My Fit Score"
-              )}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-
-      {result && (
-        <div className="space-y-6">
-          {resolvedAddress && (
-            <p className="text-sm text-slate-500 text-center">
-              Results for:{" "}
-              <span className="font-medium text-slate-700">
-                {resolvedAddress}
-              </span>
-            </p>
-          )}
-
-          <Card className={`shadow-sm border ${getScoreBg(result.score)}`}>
-            <CardContent className="pt-6">
-              <div className="flex flex-col sm:flex-row items-center gap-6">
-                <ScoreCircle score={result.score} />
-                <div className="flex-1 space-y-2 text-center sm:text-left">
-                  <h2 className="text-xl font-semibold text-slate-900">
-                    Neighborhood Fit Score
-                  </h2>
-                  <p className="text-slate-600 leading-relaxed">
-                    {result.summary}
-                  </p>
+              <div className="space-y-3">
+                <p className="text-sm font-medium text-gray-700">
+                  Lifestyle Preferences
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {PREFERENCES.map(({ id, label, emoji }) => (
+                    <label
+                      key={id}
+                      className={`flex items-center gap-2.5 rounded-lg border p-3 cursor-pointer transition-all ${
+                        selectedPreferences.includes(id)
+                          ? "border-blue-400 bg-blue-50"
+                          : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                      } ${loading ? "opacity-60 pointer-events-none" : ""}`}
+                    >
+                      <Checkbox
+                        checked={selectedPreferences.includes(id)}
+                        onCheckedChange={() => togglePreference(id)}
+                        disabled={loading}
+                        className="shrink-0"
+                      />
+                      <span className="text-sm text-gray-700 select-none">
+                        {emoji} {label}
+                      </span>
+                    </label>
+                  ))}
                 </div>
               </div>
-            </CardContent>
-          </Card>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Card className="shadow-sm">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base text-green-700">
-                  Pros
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  {result.pros.map((pro, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
-                      <span className="text-green-500 mt-0.5 shrink-0">✓</span>
-                      {pro}
-                    </li>
-                  ))}
-                </ul>
+              {error && (
+                <div className="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+                  {error}
+                </div>
+              )}
+
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full sm:w-auto"
+              >
+                {loading ? "Analyzing neighborhood..." : "Find My Fit Score"}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+
+        {result && (
+          <div className="space-y-6">
+            {resolvedAddress && (
+              <p className="text-sm text-gray-500 text-center">
+                Results for:{" "}
+                <span className="font-medium text-gray-700">
+                  {resolvedAddress}
+                </span>
+              </p>
+            )}
+
+            <Card className={`shadow-sm border ${getScoreBg(result.score)}`}>
+              <CardContent className="pt-6">
+                <div className="flex flex-col sm:flex-row items-center gap-6">
+                  <ScoreCircle score={result.score} />
+                  <div className="flex-1 space-y-2 text-center sm:text-left">
+                    <h2 className="text-xl font-semibold text-gray-900">
+                      Neighborhood Fit Score
+                    </h2>
+                    <p className="text-gray-600 leading-relaxed">
+                      {result.summary}
+                    </p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
 
-            <Card className="shadow-sm">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base text-red-600">
-                  Cons
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  {result.cons.map((con, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
-                      <span className="text-red-400 mt-0.5 shrink-0">✗</span>
-                      {con}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Card className="shadow-sm">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base text-green-700">
+                    Pros
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    {result.pros.map((pro, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                        <span className="text-green-500 mt-0.5 shrink-0">✓</span>
+                        {pro}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
 
-          <Separator />
+              <Card className="shadow-sm">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base text-red-600">
+                    Cons
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    {result.cons.map((con, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                        <span className="text-red-400 mt-0.5 shrink-0">✗</span>
+                        {con}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
 
-          <div className="space-y-3">
-            <h3 className="text-base font-semibold text-slate-800">
-              Category Breakdown
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {result.breakdown.map((item) => {
-                const prefMeta = PREFERENCES.find(
-                  (p) => p.id === item.category || p.label.toLowerCase() === item.category.toLowerCase()
-                );
-                return (
-                  <Card
-                    key={item.category}
-                    className="shadow-sm border border-slate-200"
-                  >
-                    <CardContent className="pt-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium text-slate-800 capitalize">
-                          {prefMeta?.emoji} {item.category}
-                        </span>
-                        <span
-                          className={`text-sm font-bold ${getScoreColor(item.score)}`}
-                        >
-                          {item.score}/100
-                        </span>
-                      </div>
-                      <MiniScoreBar score={item.score} />
-                      <p className="text-xs text-slate-500 leading-relaxed">
-                        {item.insight}
-                      </p>
-                    </CardContent>
-                  </Card>
-                );
-              })}
+            <Separator />
+
+            <div className="space-y-3">
+              <h3 className="text-base font-semibold text-gray-800">
+                Category Breakdown
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {result.breakdown.map((item) => {
+                  const prefMeta = PREFERENCES.find(
+                    (p) => p.id === item.category || p.label.toLowerCase() === item.category.toLowerCase()
+                  );
+                  return (
+                    <Card
+                      key={item.category}
+                      className="shadow-sm border border-gray-200"
+                    >
+                      <CardContent className="pt-4 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-medium text-gray-800 capitalize">
+                            {prefMeta?.emoji} {item.category}
+                          </span>
+                          <span
+                            className={`text-sm font-bold ${getScoreColor(item.score)}`}
+                          >
+                            {item.score}/100
+                          </span>
+                        </div>
+                        <MiniScoreBar score={item.score} />
+                        <p className="text-xs text-gray-500 leading-relaxed">
+                          {item.insight}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
